@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 
@@ -14,12 +14,18 @@ const inter = Inter({
   weight: ["300", "400", "500", "600"],
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: "cover",
+};
+
 export const metadata: Metadata = {
   title: "Sierra Coffee — кофейня в Бишкеке",
   description:
     "Уютная кофейня Sierra Coffee. Авторский кофе, свежая выпечка, завтраки и обеды. Онлайн-заказ и бронирование столиков.",
   keywords: "кофейня, кофе, Бишкек, Sierra Coffee, завтрак, бронирование",
-  // PWA manifest подключается через app/manifest.ts автоматически
   applicationName: "Sierra Coffee",
   appleWebApp: {
     capable: true,
@@ -28,12 +34,6 @@ export const metadata: Metadata = {
   },
   formatDetection: {
     telephone: false,
-  },
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-    maximumScale: 5,
-    viewportFit: "cover",
   },
   icons: {
     icon: [
